@@ -1,10 +1,11 @@
 {
-  "name": "vite-proxy-sample",
+  "name": "vite-proxy",
   "private": true,
   "type": "module",
+  "workspaces": ["client", "server"],
   "scripts": {
-    "dev": "pnpm -r --parallel dev",
-    "build": "pnpm -r build",
-    "preview": "pnpm -r --parallel preview"
+    "dev": "bun run --parallel --workspaces dev",
+    "build": "bun --filter @sample/client build",
+    "preview": "bun run --parallel --workspaces preview"
   }
 }

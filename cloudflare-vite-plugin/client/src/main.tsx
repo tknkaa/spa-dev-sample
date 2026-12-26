@@ -1,13 +1,18 @@
+import type { AppType } from "@sample/server";
+import { hc } from "hono/client";
 import { StrictMode, useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { BrowserRouter, Link, Route, Routes } from "react-router";
 
+const api = hc<AppType>("/");
+
 function Home() {
   const [message, setMessage] = useState("loading...");
   useEffect(() => {
-    fetch("/api/hello")
+    api.api.hello
+      .$get()
       .then((res) => res.json())
-      .then((data: { message: string }) => setMessage(data.message));
+      .then((data) => setMessage(data.message));
   }, []);
   return <p>API: {message}</p>;
 }

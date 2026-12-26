@@ -6,7 +6,7 @@ export default defineConfig({
   plugins: [
     react(),
     devServer({
-      entry: "src/server/app.ts",
+      entry: "../server/src/app.ts",
       exclude: [/^(?!\/api\/).*/],
       injectClientScript: false,
     }),

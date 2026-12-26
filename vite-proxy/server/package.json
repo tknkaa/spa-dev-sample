@@ -5,12 +5,11 @@
   "exports": "./src/app.ts",
   "scripts": {
     "dev": "node --watch src/index.ts",
-    "build": "tsc",
     "preview": "node src/index.ts"
   },
   "dependencies": {
     "@hono/node-server": "^2.2.0",
-    "hono": "^5.0.5"
+    "hono": "^5.0.6"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
